@@ -33,7 +33,7 @@ public class MailService : IMailService
             {
                 await smtp.ConnectAsync(_mailSettings.Host, _mailSettings.Port, SecureSocketOptions.None);
                 await smtp.AuthenticateAsync(_mailSettings.UserName, _mailSettings.Password);
-                await smtp.SendAsync(email);
+                await smtp.SendAsync(new MailKit.SendRequest(email));
                 await smtp.DisconnectAsync(true);
             }
 
